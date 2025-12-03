@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Run tests
+        run: bun run test:run
+
+  build:
+    runs-on: ${{ matrix.os }}
+    needs: test
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            target: linux
+          - os: macos-latest
+            target: darwin
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build binary
+        run: bun run build
+
+      - name: Test binary exists
+        run: test -f statsmcp
+
+      - name: Test startup time
+        run: |
+          START=$(date +%s%N)
+          timeout 5s ./statsmcp &
+          PID=$!
+          sleep 0.5
+          kill $PID 2>/dev/null || true
+          END=$(date +%s%N)
+          DURATION=$(( (END - START) / 1000000 ))
+          echo "Startup time: ${DURATION}ms"
+          if [ $DURATION -gt 500 ]; then
+            echo "Warning: Startup time exceeded 500ms"
+          fi

@@ -1,0 +1,41 @@
+{
+  "name": "statsmcp",
+  "version": "1.0.0",
+  "description": "Fast-startup MCP server providing statistical analysis tools",
+  "type": "module",
+  "main": "src/index.ts",
+  "bin": {
+    "statsmcp": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --compile --outfile statsmcp",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.8",
+    "simple-statistics": "^7.8.5",
+    "jstat": "^1.9.6",
+    "regression": "^2.0.1",
+    "ml-regression-multivariate-linear": "^2.0.4",
+    "ml-matrix": "^6.11.1",
+    "arima": "^0.2.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "keywords": [
+    "mcp",
+    "statistics",
+    "machine-learning",
+    "regression",
+    "time-series"
+  ],
+  "license": "MIT"
+}

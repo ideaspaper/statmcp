@@ -1,0 +1,12 @@
+[install]
+# Automatically install peer dependencies
+peer = true
+
+[run]
+# Enable bun's built-in watch mode for development
+silent = false
+
+[build]
+# Optimize for fast startup
+minify = true
+target = "bun"
